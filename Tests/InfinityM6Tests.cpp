@@ -154,7 +154,8 @@ MTEST (M6_RealFftAndConvolution)
         for (int k = 0; k <= n / 2; k += std::max (1, n / 64))
         {
             cd s {};
-            for (int i = 0; i < n; ++i) s += x[static_cast<size_t> (i)] * std::polar (1.0, -2.0 * kPi * k * i / n);
+            // the angle is reduced with integers first: sin / cos of angles up to ~13 000 rad lose ~1e-12 in some C libraries
+            for (int i = 0; i < n; ++i) s += x[static_cast<size_t> (i)] * std::polar (1.0, -2.0 * kPi * static_cast<double> ((static_cast<long long> (k) * i) % n) / n);
             worstF = std::max (worstF, std::abs (s - X[static_cast<size_t> (k)]) / std::sqrt (static_cast<double> (n)));
         }
         f.inverse (X.data(), y.data(), w.data());

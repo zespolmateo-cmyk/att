@@ -7,6 +7,8 @@
 #include <vector>
 #include <cmath>
 #include <chrono>
+#include <csignal>
+#include <cstdlib>
 
 namespace mtest
 {
@@ -28,6 +30,16 @@ inline void check (bool ok, const std::string& what, const char* file, int line)
     }
 }
 
+// the test that is running now, for the crash report (Tests/CrashReport.cpp on Windows)
+inline const char*& currentTest() { static const char* t = "(before the first test)"; return t; }
+
+inline void onFatalSignal (int sig)
+{
+    std::printf ("\n!!! CRASH: signal %d in test %s\n", sig, currentTest());
+    std::fflush (stdout);
+    std::_Exit (100 + sig);
+}
+
 inline void report (const std::string& label, double value, const char* unit = "")
 {
     std::printf ("    %-46s %14.6g %s\n", label.c_str(), value, unit);
@@ -35,15 +47,21 @@ inline void report (const std::string& label, double value, const char* unit = "
 
 inline int runAll (const char* filter = nullptr)
 {
+    // unbuffered output and a crash report: if a test brings the program down, the log shows where
+    std::setvbuf (stdout, nullptr, _IONBF, 0);
+    for (int sig : { SIGSEGV, SIGABRT, SIGFPE, SIGILL })
+        std::signal (sig, onFatalSignal);
     const auto t0 = std::chrono::steady_clock::now();
     for (auto& c : registry())
     {
         if (filter != nullptr && c.name.find (filter) == std::string::npos) continue;
+        currentTest() = c.name.c_str();
         std::printf ("[ RUN ] %s\n", c.name.c_str());
         const int before = failures();
         c.fn();
         std::printf ("[ %s ] %s\n", failures() == before ? " OK " : "FAIL", c.name.c_str());
     }
+    currentTest() = "(after the last test)";
     const double secs = std::chrono::duration<double> (std::chrono::steady_clock::now() - t0).count();
     std::printf ("\n%d checks, %d failures, %.2f s\n", checks(), failures(), secs);
     return failures() == 0 ? 0 : 1;

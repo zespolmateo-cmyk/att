@@ -146,7 +146,7 @@ endif()
 
 #------------------------------------------------------------------------------
 if (MATEO_BUILD_TESTS)
-    add_executable (mateo_tests Tests/TestMain.cpp Tests/LabSolverTests.cpp Tests/EngineTests.cpp Tests/Stage2Tests.cpp Tests/Stage3Tests.cpp Tests/Stage4Tests.cpp Tests/Stage5Tests.cpp Tests/InfinityM2Tests.cpp Tests/InfinityM3Tests.cpp Tests/InfinityM4Tests.cpp Tests/InfinityM5Tests.cpp Tests/InfinityM6Tests.cpp Tests/InfinityM7Tests.cpp Tests/InfinityM8Tests.cpp Tests/InfinityM9Tests.cpp Tests/InfinityM10Tests.cpp Tests/InfinityM11Tests.cpp Tests/InfinityM12Tests.cpp)
+    add_executable (mateo_tests Tests/TestMain.cpp Tests/CrashReport.cpp Tests/LabSolverTests.cpp Tests/EngineTests.cpp Tests/Stage2Tests.cpp Tests/Stage3Tests.cpp Tests/Stage4Tests.cpp Tests/Stage5Tests.cpp Tests/InfinityM2Tests.cpp Tests/InfinityM3Tests.cpp Tests/InfinityM4Tests.cpp Tests/InfinityM5Tests.cpp Tests/InfinityM6Tests.cpp Tests/InfinityM7Tests.cpp Tests/InfinityM8Tests.cpp Tests/InfinityM9Tests.cpp Tests/InfinityM10Tests.cpp Tests/InfinityM11Tests.cpp Tests/InfinityM12Tests.cpp)
     target_link_libraries (mateo_tests PRIVATE mateo_core)
     if (MATEO_WITH_SOFA)
         target_compile_definitions (mateo_tests PRIVATE MATEO_TEST_SOFA="${MATEO_TEST_SOFA}")
@@ -283,6 +283,7 @@ option (MATEO_BUILD_PLUGIN_TESTS "Build the plugin-level test suite" ON)
 if (MATEO_BUILD_PLUGIN AND MATEO_BUILD_PLUGIN_TESTS)
     juce_add_console_app (mateo_plugin_tests PRODUCT_NAME "mateo_plugin_tests")
     target_sources (mateo_plugin_tests PRIVATE
+        Tests/CrashReport.cpp
         Tests/PluginM2Tests.cpp
         Tests/PluginM3Tests.cpp
         Tests/PluginM4Tests.cpp

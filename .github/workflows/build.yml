@@ -42,7 +42,12 @@ jobs:
         run: build/Release/mateo_tests.exe
 
       - name: Run the plugin tests (sessions of 2.0, modes, bus layouts, reference)
-        run: build/mateo_plugin_tests_artefacts/Release/mateo_plugin_tests.exe
+        shell: pwsh
+        run: |
+          & build/mateo_plugin_tests_artefacts/Release/mateo_plugin_tests.exe
+          $code = $LASTEXITCODE
+          Write-Host ("mateo_plugin_tests exit code: {0} (0x{0:X8})" -f $code)
+          exit $code
 
       - name: Collect plugin
         shell: pwsh

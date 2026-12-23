@@ -68,7 +68,8 @@ namespace
     {
         static const juce::File f = [] {
             auto file = juce::File::getSpecialLocation (juce::File::tempDirectory).getChildFile ("mateo_m12_scena_adm.wav");
-            MateoProcessor p;
+            auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+            auto& p = *pHeap;
             juce::String err;
             p.writeAdmTestScene (file, err);
             return file;
@@ -342,7 +343,8 @@ MTEST (P12_MixIsTheMixOfAFreshInstance)
 
 MTEST (P12_RandomAutomationOfEveryParameter)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     p.setRateAndBufferSizeDetails (48000.0, 256);
     p.prepareToPlay (48000.0, 256);
     std::mt19937 g (2026);
@@ -386,7 +388,8 @@ MTEST (P12_LatencyToldIsTheLatencyHeard)
     // latency told to the host, in both phase modes
     for (int phase : { 1, 2 })
     {
-        MateoProcessor p;
+        auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+        auto& p = *pHeap;
         p.setRateAndBufferSizeDetails (48000.0, 512);
         p.prepareToPlay (48000.0, 512);
         mateo::monitor::CorrectionProfile flat;
@@ -457,7 +460,8 @@ MTEST (P12_WholeStateSurvives)
         p.getStateInformation (first);
     }
     {
-        MateoProcessor q;
+        auto qHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+        auto& q = *qHeap;
         q.prepareToPlay (48000.0, 512);
         q.setStateInformation (first.getData(), static_cast<int> (first.getSize()));
         q.waitForAdmFile();

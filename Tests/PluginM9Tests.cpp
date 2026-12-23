@@ -90,7 +90,8 @@ namespace
 
 MTEST (P9_AmbisonicBuses)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     for (int o = 1; o <= 3; ++o) CHECK (p.checkBusesLayoutSupported (layoutOf (juce::AudioChannelSet::ambisonic (o))));
     CHECK (! p.checkBusesLayoutSupported (layoutOf (juce::AudioChannelSet::ambisonic (4))));
     juce::AudioProcessor::BusesLayout mixed;
@@ -114,7 +115,8 @@ MTEST (P9_AmbisonicBuses)
 
 MTEST (P9_MixIsBitExactAndAnalysed)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     ambisonicInstance (p, 3);
     p.monitorState.mode = 0;
     p.monitorState.headphones = true;          // even an instance for headphones leaves MIX alone
@@ -161,7 +163,8 @@ MTEST (P9_MixIsBitExactAndAnalysed)
 
 MTEST (P9_MonitorDecodesToSpeakers)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     ambisonicInstance (p, 3);
     p.monitorState.mode = 1;
     juce::AudioBuffer<float> b (16, 512);
@@ -217,7 +220,8 @@ MTEST (P9_MonitorDecodesToSpeakers)
 
 MTEST (P9_HeadphonesBinauralWithLatency)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     ambisonicInstance (p, 3);
     p.monitorState.mode = 1;
     p.monitorState.headphones = true;
@@ -253,7 +257,8 @@ MTEST (P9_HeadphonesBinauralWithLatency)
 
 MTEST (P9_TestSceneOnlyWhereListeningIsAllowed)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     ambisonicInstance (p, 3);
     p.monitorState.mode = 0;
     auto o = p.spatialOptions();
@@ -288,7 +293,8 @@ MTEST (P9_TestSceneOnlyWhereListeningIsAllowed)
 
 MTEST (P9_StandaloneProgramPlaysTheScene)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     p.setSpeakerRoutingForTesting (channels (8));
     p.setInputsForTesting (channels (2));
     juce::AudioProcessor::BusesLayout l;
@@ -378,7 +384,8 @@ MTEST (P9_AmbisonicsFileAndState)
             w->writeFromAudioSampleBuffer (b, 0, 4800);
         }
     }
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     CHECK (p.setBusesLayout (layoutOf (juce::AudioChannelSet::stereo())));
     p.setRateAndBufferSizeDetails (48000.0, 512);
     p.prepareToPlay (48000.0, 512);
@@ -433,7 +440,8 @@ MTEST (P9_AmbisonicsFileAndState)
     p.setSpatialOptions (o);
     juce::MemoryBlock mb;
     p.getStateInformation (mb);
-    MateoProcessor q;
+    auto qHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& q = *qHeap;
     CHECK (q.setBusesLayout (layoutOf (juce::AudioChannelSet::stereo())));
     q.setRateAndBufferSizeDetails (48000.0, 512);
     q.prepareToPlay (48000.0, 512);

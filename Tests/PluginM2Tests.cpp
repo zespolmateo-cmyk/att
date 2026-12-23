@@ -35,7 +35,8 @@ MTEST (P2_SessionOfVersion20_OpensUnchanged)
     CHECK (f.existsAsFile());
     juce::MemoryBlock mb;
     f.loadFileAsData (mb);
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     p.setStateInformation (mb.getData(), static_cast<int> (mb.getSize()));
     CHECK_NEAR (paramValue (p, "drive"), 63.0f, 0.01f);
     CHECK_NEAR (paramValue (p, "mode"), 1.0f, 0.01f);
@@ -52,7 +53,8 @@ MTEST (P2_SessionOfVersion20_OpensUnchanged)
 
 MTEST (P2_NewInstanceStartsInMix_AndPluginIdIsKept)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     CHECK (p.monitorState.mode.load() == 0);
     CHECK (p.monitorState.translation.load() == 0);
     CHECK (! p.monitorState.listenReference.load());
@@ -63,7 +65,8 @@ MTEST (P2_MonitorStateIsSavedWithTheSession)
 {
     juce::MemoryBlock mb;
     {
-        MateoProcessor p;
+        auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+        auto& p = *pHeap;
         p.monitorState.mode = 1;
         p.monitorState.analogInMonitor = true;
         p.monitorState.translation = 5;
@@ -71,7 +74,8 @@ MTEST (P2_MonitorStateIsSavedWithTheSession)
         p.setParam ("drive", 71.0f);
         p.getStateInformation (mb);
     }
-    MateoProcessor q;
+    auto qHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& q = *qHeap;
     q.setStateInformation (mb.getData(), static_cast<int> (mb.getSize()));
     CHECK (q.monitorState.mode.load() == 1);
     CHECK (q.monitorState.analogInMonitor.load());
@@ -85,7 +89,8 @@ MTEST (P2_MonitorStateIsSavedWithTheSession)
 
 MTEST (P2_BusLayouts)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     auto layout = [] (const juce::AudioChannelSet& in, const juce::AudioChannelSet& out)
     {
         juce::AudioProcessor::BusesLayout l;
@@ -110,7 +115,8 @@ MTEST (P2_BusLayouts)
 
 MTEST (P2_LatencyPerMode)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     p.setRateAndBufferSizeDetails (48000.0, 512);
     p.prepareToPlay (48000.0, 512);
     const int analogLat = p.engine().latencySamples();
@@ -127,7 +133,8 @@ MTEST (P2_LatencyPerMode)
 MTEST (P2_MixThroughTheProcessorIsTheAnalogMachine)
 {
     // the processor in MIX gives exactly what the analog engine gives for the same parameters
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     p.setParam ("drive", 58.0f);
     p.setRateAndBufferSizeDetails (48000.0, 512);
     p.prepareToPlay (48000.0, 512);
@@ -163,7 +170,8 @@ MTEST (P2_MixMatchesTheVersion20Render)
     const juce::File f (juce::String (MATEO_TEST_FIXTURES) + "/state_v2_0.bin");
     juce::MemoryBlock st;
     f.loadFileAsData (st);
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     p.setStateInformation (st.getData(), static_cast<int> (st.getSize()));
     p.setPlayConfigDetails (2, 2, 48000.0, 512);
     p.prepareToPlay (48000.0, 512);
@@ -212,7 +220,8 @@ MTEST (P2_ReferenceLoadsConvertsAndPlaysMatched)
         CHECK (w != nullptr);
         if (w != nullptr) w->writeFromAudioSampleBuffer (rb, 0, n);
     }
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     p.setRateAndBufferSizeDetails (48000.0, 512);
     p.prepareToPlay (48000.0, 512);
     p.loadReference (wavFile);

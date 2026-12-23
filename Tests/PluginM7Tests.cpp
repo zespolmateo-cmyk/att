@@ -104,7 +104,8 @@ MTEST (P7_HeadphoneProfileFiles)
 
 MTEST (P7_HeadphonesAndTheVirtualRoomOnAStereoBus)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     CHECK (p.setBusesLayout (layoutOf (juce::AudioChannelSet::stereo())));
     juce::String err;
     CHECK (p.useHeadphoneProfile ("Testowe HD 600", err));
@@ -155,7 +156,10 @@ MTEST (P7_HeadphonesAndTheVirtualRoomOnAStereoBus)
     CHECK (right[1] > 1.3 * right[0] && right[0] > 0.15 * right[1]);
     // MIX: nothing of it - the same latency and bit for bit the same as an instance without headphones
     {
-        MateoProcessor mixA, mixB;
+        auto mixAHeap = std::make_unique<MateoProcessor>();
+        auto& mixA = *mixAHeap;
+        auto mixBHeap = std::make_unique<MateoProcessor>();
+        auto& mixB = *mixBHeap;
         for (auto* x : { &mixA, &mixB }) CHECK (x->setBusesLayout (layoutOf (juce::AudioChannelSet::stereo())));
         CHECK (mixA.useHeadphoneProfile ("Testowe HD 600", err));
         mixA.monitorState.headphones = true;
@@ -199,7 +203,8 @@ MTEST (P7_HeadphonesAndTheVirtualRoomOnAStereoBus)
     CHECK (p.virtualRoomStatus().contains ("EBU") && ! p.virtualRoomFallback());
     juce::MemoryBlock st;
     p.getStateInformation (st);
-    MateoProcessor q;
+    auto qHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& q = *qHeap;
     q.setStateInformation (st.getData(), static_cast<int> (st.getSize()));
     CHECK (q.monitorState.headphones.load() && q.monitorState.virtualRoom.load() && q.monitorState.headphoneEq.load());
     CHECK (q.headphoneProfile() != nullptr && q.headphoneProfileName() == "Testowe HD 600");
@@ -217,7 +222,8 @@ MTEST (P7_HeadphonesAndTheVirtualRoomOnAStereoBus)
 
 MTEST (P7_VirtualRoomOnA51Bus)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     CHECK (p.setBusesLayout (layoutOf (juce::AudioChannelSet::create5point1())));
     p.monitorState.mode = 1;
     p.monitorState.headphones = true;
@@ -284,7 +290,8 @@ MTEST (P7_MeasuredRoomForTheVirtualRoom)
     Room::get().reverb = true;
     mateo::testing::SimulatedDeviceManager dm (1000, false);
     CHECK (dm.openAll().isEmpty());
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     p.setDeviceManagerForTesting (&dm);
     mateo::GlobalSettings::get().setLoopbackChoice (mateo::testing::SimulatedDevice::kLoopChannel, mateo::testing::SimulatedDevice::kLoopChannel, -30.0);
     auto& s = p.acousticSession();
@@ -339,7 +346,8 @@ MTEST (P7_MeasuredRoomForTheVirtualRoom)
 
 MTEST (P7_StandaloneHeadphoneOutputs)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     juce::BigInteger outs;
     outs.setRange (0, 16, true);
     p.setSpeakerRoutingForTesting (outs);
@@ -384,7 +392,8 @@ MTEST (P7_StandaloneHeadphoneOutputs)
 
 MTEST (P7_AnalyzerTaps)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     CHECK (p.setBusesLayout (layoutOf (juce::AudioChannelSet::stereo())));
     p.monitorState.mode = 1;
     p.setRateAndBufferSizeDetails (48000.0, 512);

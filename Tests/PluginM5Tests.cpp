@@ -130,7 +130,8 @@ MTEST (P5_BackgroundNoiseOnTheInterface)
     RoomReset rr;
     mateo::testing::SimulatedDeviceManager dm (1000, false);
     CHECK (dm.openAll().isEmpty());
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     p.setDeviceManagerForTesting (&dm);
     auto& s = p.acousticSession();
     s.micChannel = Room::kMicInput;
@@ -173,7 +174,8 @@ MTEST (P5_MeasureAnalyseCorrectVerify)
     Room::get().reverb = true;
     mateo::testing::SimulatedDeviceManager dm (1000, false);
     CHECK (dm.openAll().isEmpty());
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     p.setDeviceManagerForTesting (&dm);
     mateo::GlobalSettings::get().setLoopbackChoice (mateo::testing::SimulatedDevice::kLoopChannel, mateo::testing::SimulatedDevice::kLoopChannel, -30.0);
     auto& s = p.acousticSession();
@@ -303,7 +305,8 @@ MTEST (P5_MeasureAnalyseCorrectVerify)
     p.acoustic().detach();
 
     // the profile in MONITOR: what the design predicts is what the plugin does
-    MateoProcessor q;
+    auto qHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& q = *qHeap;
     CHECK (q.useCorrectionProfile (juce::String::fromUTF8 ("Symulowany pokój"), err));
     if (q.correctionProfile() == nullptr) return;
     q.monitorState.mode = 1;
@@ -331,7 +334,10 @@ MTEST (P5_MeasureAnalyseCorrectVerify)
     CHECK (q.chain().roomCorrection().running());
 
     // MIX: the same instance with the correction switched on is bit for bit the one without a profile
-    MateoProcessor mixA, mixB;
+    auto mixAHeap = std::make_unique<MateoProcessor>();
+    auto& mixA = *mixAHeap;
+    auto mixBHeap = std::make_unique<MateoProcessor>();
+    auto& mixB = *mixBHeap;
     CHECK (mixA.useCorrectionProfile (juce::String::fromUTF8 ("Symulowany pokój"), err));
     mixA.monitorState.roomCorrection = true;
     mixA.prepareToPlay (48000.0, 512);
@@ -352,7 +358,8 @@ MTEST (P5_MeasureAnalyseCorrectVerify)
     // the project remembers the profile by its name and reads it again
     juce::MemoryBlock st;
     q.getStateInformation (st);
-    MateoProcessor r;
+    auto rHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& r = *rHeap;
     r.setStateInformation (st.getData(), static_cast<int> (st.getSize()));
     CHECK (r.correctionProfileName() == juce::String::fromUTF8 ("Symulowany pokój"));
     CHECK (r.correctionProfile() != nullptr);
@@ -363,7 +370,8 @@ MTEST (P5_MeasureAnalyseCorrectVerify)
     tree.getChildWithName ("Monitor").setProperty ("correctionProfile", "Nie istnieje", nullptr);
     juce::MemoryBlock st2;
     juce::AudioProcessor::copyXmlToBinary (*tree.createXml(), st2);
-    MateoProcessor u;
+    auto uHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& u = *uHeap;
     u.setStateInformation (st2.getData(), static_cast<int> (st2.getSize()));
     CHECK (u.correctionProfile() == nullptr);
     CHECK (u.correctionProfileName() == "Nie istnieje");

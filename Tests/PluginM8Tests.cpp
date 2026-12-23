@@ -59,7 +59,8 @@ namespace
 
 MTEST (P8_ProgramFromAnInputPair)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     standalone (p, 16, 32, 256);
     MateoProcessor::ProgramChoice c;
     c.source = 0;
@@ -122,7 +123,8 @@ MTEST (P8_ProgramFromAnInputPair)
 
 MTEST (P8_ProgramFromTheSoundOfWindows)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     p.setClockForTesting (&testClock);
     // on Windows a real capture of the runner's output would feed the same source: the test feeds it alone
     if (mateo::platform::SystemAudioCapture::available()) p.disableSystemCaptureForTesting();
@@ -207,7 +209,8 @@ MTEST (P8_ListeningProfiles)
 {
     using mateo::ListeningProfiles;
     CHECK (mateo::CorrectionProfiles::save (simpleProfile ("Profil M8")).isEmpty());
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     p.setBusesLayout ([] { juce::AudioProcessor::BusesLayout l; l.inputBuses.add (juce::AudioChannelSet::stereo()); l.outputBuses.add (juce::AudioChannelSet::stereo()); return l; }());
     p.setRateAndBufferSizeDetails (48000.0, 512);
     p.prepareToPlay (48000.0, 512);
@@ -287,7 +290,8 @@ MTEST (P8_ListeningProfiles)
     juce::MemoryBlock mb;
     p.applyListeningProfile (*rec);
     p.getStateInformation (mb);
-    MateoProcessor q;
+    auto qHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& q = *qHeap;
     q.setStateInformation (mb.getData(), static_cast<int> (mb.getSize()));
     CHECK (q.listeningProfileName() == rec->name);
 }
@@ -295,7 +299,8 @@ MTEST (P8_ListeningProfiles)
 MTEST (P8_ListeningProfilesInTheStandalone)
 {
     // the Standalone program switches the headphones too, and the outputs follow
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     standalone (p, 16, 16, 256);
     p.acousticSession().phonesOut = 8;
     const auto* phones = mateo::ListeningProfiles::findFactory (juce::String::fromUTF8 ("Słuchawki z wirtualną reżyserką"));

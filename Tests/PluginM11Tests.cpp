@@ -71,7 +71,8 @@ namespace
 
 MTEST (P11_ProgrammeLoadsAndPlaysOnLP)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     writeScene (p);
     p.setSpeakerRoutingForTesting (outs (8));
     p.setInputsForTesting (outs (2));
@@ -130,7 +131,8 @@ MTEST (P11_ProgrammeLoadsAndPlaysOnLP)
 
 MTEST (P11_StraightToTheWholeSystem)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     writeScene (p);
     p.setSpeakerRoutingForTesting (outs (16));
     auto& s = p.acousticSession();
@@ -204,7 +206,8 @@ MTEST (P11_StraightToTheWholeSystem)
 
 MTEST (P11_DawAmbisonicBusMixAndExport)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     writeScene (p);
     juce::AudioProcessor::BusesLayout l;
     l.inputBuses.add (juce::AudioChannelSet::ambisonic (3));
@@ -259,7 +262,8 @@ MTEST (P11_StateAndFilesThatAreNotAdm)
 {
     juce::MemoryBlock state;
     {
-        MateoProcessor p;
+        auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+        auto& p = *pHeap;
         writeScene (p);
         p.prepareToPlay (48000.0, 512);
         auto o = p.spatialOptions();
@@ -272,7 +276,8 @@ MTEST (P11_StateAndFilesThatAreNotAdm)
         p.getStateInformation (state);
     }
     {
-        MateoProcessor q;
+        auto qHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+        auto& q = *qHeap;
         q.prepareToPlay (48000.0, 512);
         q.setStateInformation (state.getData(), static_cast<int> (state.getSize()));
         q.waitForAdmFile();
@@ -286,7 +291,8 @@ MTEST (P11_StateAndFilesThatAreNotAdm)
         std::string err;
         CHECK (mateo::bw64::write (plain.getFullPathName().toStdString(), 48000.0, ch, "", {}, {}, err));
     }
-    MateoProcessor r;
+    auto rHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& r = *rHeap;
     r.prepareToPlay (48000.0, 512);
     r.loadAdmFile (plain);
     r.waitForAdmFile();

@@ -152,7 +152,8 @@ MTEST (P6_MeasureDesignAlignInTheSimulatedRoom)
     RoomReset rr;
     mateo::testing::SimulatedDeviceManager dm (1000, false);
     CHECK (dm.openAll().isEmpty());
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     p.setDeviceManagerForTesting (&dm);
     mateo::GlobalSettings::get().setLoopbackChoice (mateo::testing::SimulatedDevice::kLoopChannel, mateo::testing::SimulatedDevice::kLoopChannel, -30.0);
     auto& s = p.acousticSession();
@@ -224,7 +225,8 @@ MTEST (P6_MeasureDesignAlignInTheSimulatedRoom)
 
 MTEST (P6_RecordingMixingAndBassManagementOnA31Bus)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     CHECK (p.checkBusesLayoutSupported (layoutOf (threePointOne())));
     CHECK (p.setBusesLayout (layoutOf (threePointOne())));
     juce::String err;
@@ -285,13 +287,17 @@ MTEST (P6_RecordingMixingAndBassManagementOnA31Bus)
     p.monitorState.lfePlus10 = true;
     juce::MemoryBlock st;
     p.getStateInformation (st);
-    MateoProcessor q;
+    auto qHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& q = *qHeap;
     q.setStateInformation (st.getData(), static_cast<int> (st.getSize()));
     CHECK (q.monitorState.mixingWork.load() && q.monitorState.bassManagement.load() && q.monitorState.lfePlus10.load());
     CHECK (q.monitorState.crossoverHz.load() == 100);
     CHECK (q.phaseMode() == 2);
     // MIX: bit for bit the analog machine, bass management or not
-    MateoProcessor mixA, mixB;
+    auto mixAHeap = std::make_unique<MateoProcessor>();
+    auto& mixA = *mixAHeap;
+    auto mixBHeap = std::make_unique<MateoProcessor>();
+    auto& mixB = *mixBHeap;
     mixA.setBusesLayout (layoutOf (threePointOne()));
     mixB.setBusesLayout (layoutOf (threePointOne()));
     CHECK (mixA.useCorrectionProfile (juce::String::fromUTF8 ("Symulacja M6"), err));
@@ -316,7 +322,8 @@ MTEST (P6_RecordingMixingAndBassManagementOnA31Bus)
 
 MTEST (P6_StandaloneSpeakerOutputs)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     juce::BigInteger outs;
     outs.setRange (0, 16, true);
     p.setSpeakerRoutingForTesting (outs);

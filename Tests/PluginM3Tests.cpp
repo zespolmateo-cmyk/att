@@ -42,7 +42,8 @@ MTEST (P3_LoopbackTestOnTheInterface)
     const int cableDelay = 1000;
     mateo::testing::SimulatedDeviceManager dm (cableDelay, false);
     CHECK (dm.openAll().isEmpty());
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     p.setDeviceManagerForTesting (&dm);
     CHECK (p.deviceManager() == &dm);
     juce::String err;
@@ -86,7 +87,8 @@ MTEST (P3_LoopbackRefusesInactiveChannelsAndWorksAt96k)
     auto s = dm.getAudioDeviceSetup();
     s.inputChannels.setBit (mateo::testing::SimulatedDevice::kLoopChannel, false);
     dm.setAudioDeviceSetup (s, true);
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     juce::String err;
     CHECK (! p.loopback().start (dm, mateo::testing::SimulatedDevice::kLoopChannel, mateo::testing::SimulatedDevice::kLoopChannel, -30.0, err));
     CHECK (err.contains (juce::String::fromUTF8 ("wejście")));
@@ -105,7 +107,8 @@ MTEST (P3_LoopbackRefusesInactiveChannelsAndWorksAt96k)
     CHECK_NEAR (p.loopback().result().latencySamples, 2400.0, 0.1);
     CHECK_NEAR (p.loopback().sampleRate(), 96000.0, 1e-9);
     // no device manager inside a DAW: the processor reports none
-    MateoProcessor q;
+    auto qHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& q = *qHeap;
     CHECK (q.deviceManager() == nullptr);
     dm.closeAudioDevice();
 }

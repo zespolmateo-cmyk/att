@@ -60,7 +60,8 @@ int main (int argc, char** argv)
     mateo::testing::SimulatedDeviceManager simDevice (1137, true);
     simDevice.openAll();
 
-    MateoProcessor proc;
+    auto procHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& proc = *procHeap;
     proc.setRateAndBufferSizeDetails (48000.0, 512);
     proc.prepareToPlay (48000.0, 512);
 

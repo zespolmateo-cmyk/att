@@ -118,7 +118,8 @@ MTEST (P4_CalibrationOnTheInterface)
     RoomReset rr;
     mateo::testing::SimulatedDeviceManager dm (1000, false);
     CHECK (dm.openAll().isEmpty());
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     p.setDeviceManagerForTesting (&dm);
     auto& run = p.acoustic();
     juce::String err;
@@ -194,7 +195,8 @@ MTEST (P4_MeasurementOfThreeSpeakers)
     RoomReset rr;
     mateo::testing::SimulatedDeviceManager dm (1000, false);
     CHECK (dm.openAll().isEmpty());
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     p.setDeviceManagerForTesting (&dm);
     auto& g = mateo::GlobalSettings::get();
     g.setLoopbackChoice (mateo::testing::SimulatedDevice::kLoopChannel, mateo::testing::SimulatedDevice::kLoopChannel, -30.0);
@@ -324,7 +326,8 @@ MTEST (P4_SafetyStopsTheMeasurement)
     RoomReset rr;
     mateo::testing::SimulatedDeviceManager dm (1000, false);
     CHECK (dm.openAll().isEmpty());
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     p.setDeviceManagerForTesting (&dm);
     auto& s = p.acousticSession();
     s.speakers = { { "L", 0, true, false }, { "P", 1, false, false }, { "SUB", 2, false, true } };
@@ -452,7 +455,8 @@ MTEST (P4_InactiveChannelsAndDaw)
     setup.inputChannels.clear();
     setup.inputChannels.setRange (0, 3, true);
     CHECK (dm.setAudioDeviceSetup (setup, true).isEmpty());
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     p.setDeviceManagerForTesting (&dm);
     auto& s = p.acousticSession();
     s.speakers = { { "L", 0, true, false }, { "P", 1, false, false }, { "SUB", 2, true, true } };
@@ -489,7 +493,8 @@ MTEST (P4_InactiveChannelsAndDaw)
     p.acoustic().detach();
 
     // inside a DAW: no device, the session can be read, nothing can be measured
-    MateoProcessor daw;
+    auto dawHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& daw = *dawHeap;
     CHECK (daw.deviceManager() == nullptr);
     CHECK (daw.acousticSession().measurements.size() == 1);
     CHECK (! daw.startAcousticMeasurement (err));

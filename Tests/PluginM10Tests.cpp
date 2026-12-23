@@ -130,7 +130,8 @@ MTEST (P10_MeasureLocateAndCalibrate714)
     ImmersiveRoom room;
     mateo::testing::SimulatedDeviceManager dm (1000, false);
     CHECK (dm.openAll().isEmpty());
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     p.setDeviceManagerForTesting (&dm);
     auto& g = mateo::GlobalSettings::get();
     g.setLoopbackChoice (mateo::testing::SimulatedDevice::kLoopChannel, mateo::testing::SimulatedDevice::kLoopChannel, -30.0);
@@ -268,7 +269,8 @@ MTEST (P10_MeasureLocateAndCalibrate714)
         mtest::report ("profile: the places of the speakers, largest error [deg]", worst);
         CHECK (worst < 0.01);
     }
-    MateoProcessor daw;
+    auto dawHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& daw = *dawHeap;
     juce::AudioProcessor::BusesLayout l;
     l.inputBuses.add (juce::AudioChannelSet::create7point1point4());
     l.outputBuses.add (juce::AudioChannelSet::create7point1point4());
@@ -325,7 +327,8 @@ MTEST (P10_MeasureLocateAndCalibrate714)
 // system (the nominal layout, then the measured places of the profile), the correction by name
 MTEST (P10_StandalonePlaysTheWholeSystem)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     juce::BigInteger outs;
     outs.setRange (0, 16, true);
     p.setSpeakerRoutingForTesting (outs);
@@ -455,7 +458,8 @@ MTEST (P10_StandalonePlaysTheWholeSystem)
 // output gets the delay and level of its own speaker; MIX stays bit for bit
 MTEST (P10_DawDecodesToYourSystem)
 {
-    MateoProcessor p;
+    auto pHeap = std::make_unique<MateoProcessor>();   // on the heap: the plugin is ~450 KB, Windows threads get 1 MB of stack
+    auto& p = *pHeap;
     juce::AudioProcessor::BusesLayout l;
     l.inputBuses.add (juce::AudioChannelSet::ambisonic (3));
     l.outputBuses.add (juce::AudioChannelSet::ambisonic (3));

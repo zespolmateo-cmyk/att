@@ -10,6 +10,7 @@
 //   * the latency told to the host is the latency of the signal;
 //   * the whole state of a configured instance survives saving and reading;
 //   * a table of the processor cost in the configurations above.
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "TestFramework.h"
 #include "../Source/Plugin/PluginProcessor.h"
 #include "../Source/Plugin/CorrectionProfiles.h"

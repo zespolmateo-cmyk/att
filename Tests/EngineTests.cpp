@@ -1,4 +1,5 @@
 // Real-time engine verification: the professional test system for every model
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "TestFramework.h"
 #include "../Source/Core/Engine/AnalogEngine.h"
 #include "../Source/Core/Engine/Measurement.h"

@@ -1,6 +1,7 @@
 // Mateo Infinity Pro - offline sample-rate conversion (windowed sinc, Kaiser, 24 zero crossings)
 // Used for reference tracks: the file is converted once, on a background thread.
 #pragma once
+#include <algorithm>   // GCC 15: no longer included indirectly
 
 #include "../Common/MathUtil.h"
 

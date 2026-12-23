@@ -7,6 +7,8 @@
 //  * common ground impedance crosstalk modulated by the return current (dynamic crosstalk)
 // All interchannel differences are small and bounded, so the mono sum stays safe.
 #pragma once
+#include <algorithm>   // GCC 15: no longer included indirectly
+#include <cstdint>   // GCC 15: no longer included indirectly
 
 #include "../Common/MathUtil.h"
 #include "../Common/Random.h"

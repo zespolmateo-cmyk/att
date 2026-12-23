@@ -4,6 +4,7 @@
 // distances, positions (trilateration), the alignment of time and level, the check of the system
 // against BS.2051, a verification measured through the calibration, the profile in a DAW 7.1.4 bus
 // (every speaker its own delay and gain by name), the session saved and read.
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "TestFramework.h"
 #include "SimulatedDevice.h"
 #include "../Source/Plugin/PluginProcessor.h"

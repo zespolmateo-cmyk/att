@@ -4,6 +4,7 @@
 // Etap 2: full chain  INPUT > IN-TX > AMP A > EQ/COMP > COMP/EQ > AMP B > OUT-TX > OUTPUT,
 // stereo-linked compressors, ground-loop hum and crosstalk between tracks on a shared bus.
 #pragma once
+#include <cstdint>   // GCC 15: no longer included indirectly
 
 #include "StageFactory.h"
 #include "DepthEngine.h"

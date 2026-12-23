@@ -4,6 +4,7 @@
 // band is wide. The total latency is padded to a whole number of base-rate samples,
 // so the dry path can be delayed exactly and bypass/null tests are sample-accurate.
 #pragma once
+#include <algorithm>   // GCC 15: no longer included indirectly
 
 #include "../Common/MathUtil.h"
 #include <vector>

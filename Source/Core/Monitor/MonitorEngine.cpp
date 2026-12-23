@@ -1,4 +1,5 @@
 // Mateo Infinity Pro - monitor engine implementation
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "MonitorEngine.h"
 
 namespace mateo::monitor

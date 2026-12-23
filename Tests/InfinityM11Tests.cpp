@@ -4,6 +4,7 @@
 // nested objects, HOA, an unsupported type), the writer read back, the panner (power, direction,
 // extent, channelLock, DirectSpeakers), the Ambisonics encoder, the gain segments of BS.2127 rendered
 // without allocation, and the streaming of tracks with sample-rate conversion, seeking and looping.
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "TestFramework.h"
 #include "AllocCounter.h"
 #include "../Source/Core/Spatial/Xml.h"

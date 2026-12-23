@@ -3,6 +3,7 @@
 // plugin instances, thermal model, slow drift and component tolerance/aging draws.
 // Everything that is "random" is seeded, so a given seed always gives the same unit.
 #pragma once
+#include <cstdint>   // GCC 15: no longer included indirectly
 
 #include <algorithm>
 #include "../Common/MathUtil.h"

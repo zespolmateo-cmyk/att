@@ -1,4 +1,5 @@
 // Mateo Infinity Pro - BS.1770-4 loudness, EBU R128 gating, EBU Tech 3342 loudness range, true peak
+#include <cstdint>   // GCC 15: no longer included indirectly
 #include "Loudness.h"
 
 #include <algorithm>

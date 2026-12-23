@@ -1,4 +1,5 @@
 // Mateo Engineering Studio Pro - Laboratory circuit solver implementation
+#include <cstdint>   // GCC 15: no longer included indirectly
 #include "Circuit.h"
 #include "Devices.h"
 #include "LinearAlgebra.h"

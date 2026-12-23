@@ -2,6 +2,7 @@
 // One set of equations, used by BOTH the laboratory MNA solver and the real-time audio stages,
 // so what you measure in the Circuit Lab is the same physics you hear in the plugin.
 #pragma once
+#include <algorithm>   // GCC 15: no longer included indirectly
 
 #include "../Common/MathUtil.h"
 #include <string>

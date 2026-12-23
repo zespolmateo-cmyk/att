@@ -1,5 +1,7 @@
 // Etap 5 verification: .subckt/.param, manufacturer library, schematic -> netlist, current probes,
 // Failure Lab, PCB parasitics, optimizer, Component Designer curves
+#include <algorithm>   // GCC 15: no longer included indirectly
+#include <cstdint>   // GCC 15: no longer included indirectly
 #include "TestFramework.h"
 #include "../Source/Core/Circuit/Circuit.h"
 #include "../Source/Core/Circuit/SpiceParser.h"

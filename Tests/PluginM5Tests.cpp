@@ -1,6 +1,7 @@
 // Etap M5 plugin-level tests: session and profile files, background noise on the (simulated) interface,
 // the whole path measure -> analyse -> assess -> design -> verify in a simulated room with reverberation,
 // the profile heard in MONITOR (and never in MIX), the project remembering its profile.
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "TestFramework.h"
 #include "SimulatedDevice.h"
 #include "../Source/Plugin/PluginProcessor.h"

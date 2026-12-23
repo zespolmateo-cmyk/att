@@ -1,5 +1,6 @@
 // Etap 4 verification: Stereo Reality Engine, thermal coupling of the channels, transient analyser,
 // Analog DNA (generator, code, crossover, fingerprint)
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "TestFramework.h"
 #include "../Source/Core/Engine/AnalogEngine.h"
 #include "../Source/Core/Engine/Measurement.h"

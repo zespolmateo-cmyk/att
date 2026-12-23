@@ -1,4 +1,5 @@
 // M∞ Mateo Infinity Pro - loopback test on the interface
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "LoopbackRunner.h"
 
 namespace mateo

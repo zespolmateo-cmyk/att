@@ -1,4 +1,5 @@
 // Mateo Engineering Studio Pro - Measurement Lab implementation
+#include <cstdint>   // GCC 15: no longer included indirectly
 #include "Measurement.h"
 #include "../DSP/FFT.h"
 

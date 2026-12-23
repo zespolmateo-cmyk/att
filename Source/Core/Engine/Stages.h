@@ -4,6 +4,8 @@
 // Parasitic capacitors use backward Euler (L-stable, no Nyquist ringing on stiff nodes);
 // coupling/bypass capacitors use the trapezoidal rule (accurate in the audio band).
 #pragma once
+#include <algorithm>   // GCC 15: no longer included indirectly
+#include <cstdint>   // GCC 15: no longer included indirectly
 
 #include "../Circuit/DeviceModels.h"
 #include "../Circuit/LinearAlgebra.h"

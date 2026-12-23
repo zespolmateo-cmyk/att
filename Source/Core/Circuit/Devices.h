@@ -2,6 +2,7 @@
 // R, C (ESR, leakage, dielectric absorption), L (winding R), K (coupling), V, I,
 // D, BJT (NPN/PNP), JFET (N/P), triode (Koren), op-amp macromodel with real supply rails.
 #pragma once
+#include <algorithm>   // GCC 15: no longer included indirectly
 
 #include "Circuit.h"
 #include "DeviceModels.h"

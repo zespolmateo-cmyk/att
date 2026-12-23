@@ -1,4 +1,5 @@
 // Mateo Infinity Pro - the shared signal chain of both machines
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "InfinityChain.h"
 
 #include <cmath>

@@ -1,4 +1,5 @@
 // M∞ Mateo Infinity Pro - ACOUSTIC LAB session (JSON)
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "AcousticSession.h"
 #include "CorrectionProfiles.h"
 

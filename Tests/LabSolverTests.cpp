@@ -1,4 +1,5 @@
 // Laboratory solver verification against closed-form results
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "TestFramework.h"
 #include "../Source/Core/Circuit/Circuit.h"
 #include "../Source/Core/Circuit/SpiceParser.h"

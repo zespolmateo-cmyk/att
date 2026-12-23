@@ -1,6 +1,7 @@
 // Etap M4 verification: A/C weighting against IEC 61672, microphone calibration files, the three
 // SPL calibration methods, the acoustic measurement against a system with a known answer
 // (delay, speaker, room mode, reflection, microphone deviation), smoothing, averaging and safety.
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "TestFramework.h"
 #include "../Source/Core/Acoustic/AcousticMeasurement.h"
 #include "../Source/Core/Acoustic/Safety.h"

@@ -1,5 +1,7 @@
 // Mateo Engineering Studio Pro - parameter layout (Polish names) and mapping to the engine
 #pragma once
+#include <algorithm>   // GCC 15: no longer included indirectly
+#include <cstdint>   // GCC 15: no longer included indirectly
 
 #include <juce_audio_processors/juce_audio_processors.h>
 #include "../Core/Engine/AnalogEngine.h"

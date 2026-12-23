@@ -12,6 +12,7 @@
 // band is the analog transfer function of its op-amp/gyrator network, discretised with frequency
 // pre-warping, between two console op-amp stages that clip and slew with the supply rail.
 #pragma once
+#include <algorithm>   // GCC 15: no longer included indirectly
 
 #include "Stages.h"
 #include "LinearCircuitRT.h"

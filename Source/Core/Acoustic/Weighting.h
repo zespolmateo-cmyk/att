@@ -2,6 +2,7 @@
 // Analog prototypes (pole frequencies from the standard) turned digital section by section with
 // the bilinear transform pre-warped at each pole, then normalised to 0 dB at 1 kHz.
 #pragma once
+#include <algorithm>   // GCC 15: no longer included indirectly
 
 #include "../DSP/Biquad.h"
 

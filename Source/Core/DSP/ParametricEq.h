@@ -1,6 +1,7 @@
 // Mateo Infinity Pro - parametric EQ band (sample-rate independent description) and its response.
 // Used by the room correction: designed on the measurement grid, realised as biquads at any rate.
 #pragma once
+#include <algorithm>   // GCC 15: no longer included indirectly
 
 #include "Biquad.h"
 

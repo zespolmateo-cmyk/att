@@ -3,6 +3,7 @@
 // (binaurally), the whole measured system (straight to the speakers: VBAP, beds to their speakers,
 // LFE to the LFE, jumps between corners, seeking), a DAW Ambisonics bus, MIX and offline export
 // untouched, mute / solo, the session state, files that are not ADM.
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "TestFramework.h"
 #include "../Source/Plugin/PluginProcessor.h"
 

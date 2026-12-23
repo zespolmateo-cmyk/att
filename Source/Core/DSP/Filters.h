@@ -1,5 +1,6 @@
 // Mateo Engineering Studio Pro - basic DSP building blocks (double precision)
 #pragma once
+#include <algorithm>   // GCC 15: no longer included indirectly
 
 #include "../Common/MathUtil.h"
 #include <vector>

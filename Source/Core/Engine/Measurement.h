@@ -4,6 +4,7 @@
 // aliasing, impulse stability, extreme-level robustness and recovery, null/bypass exactness,
 // determinism (Analog Recall), CPU. Used by the plugin's LAB panel and by the CI tests.
 #pragma once
+#include <cstdint>   // GCC 15: no longer included indirectly
 
 #include "AnalogEngine.h"
 #include <functional>

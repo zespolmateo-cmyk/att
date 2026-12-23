@@ -1,4 +1,6 @@
 // Mateo Engineering Studio Pro - ANALOG 3D ENGINE implementation
+#include <algorithm>   // GCC 15: no longer included indirectly
+#include <cstdint>   // GCC 15: no longer included indirectly
 #include "AnalogEngine.h"
 
 #include <chrono>

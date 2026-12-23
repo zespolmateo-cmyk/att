@@ -1,4 +1,5 @@
 // Mateo Infinity Pro - virtual control room for headphones
+#include <cstdint>   // GCC 15: no longer included indirectly
 #include "VirtualRoom.h"
 #include "../Common/MathUtil.h"
 #include "../DSP/Fir.h"

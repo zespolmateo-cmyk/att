@@ -1,4 +1,5 @@
 // Mateo Engineering Studio Pro - DNA and PRZESTRZEŃ pages (Etap 4)
+#include <cstdint>   // GCC 15: no longer included indirectly
 #include "Pages.h"
 #include "../PluginProcessor.h"
 

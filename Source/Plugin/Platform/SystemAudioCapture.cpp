@@ -1,4 +1,5 @@
 // M∞ Mateo Infinity Pro - the sound of Windows (WASAPI loopback) for the Standalone program, etap M8
+#include <cstdint>   // GCC 15: no longer included indirectly
 #include "SystemAudioCapture.h"
 #include "../../Core/Monitor/AsyncSource.h"
 #include "../../Core/Monitor/SampleFormat.h"

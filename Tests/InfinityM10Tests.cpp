@@ -3,6 +3,7 @@
 // with measurement and placement errors against the stated uncertainty), the ranges of
 // ITU-R BS.2051 and the checks of a system (positions, pairs, surround spacing, arrival times), the
 // layout as measured in the Ambisonics decoder.
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "TestFramework.h"
 #include "../Source/Core/Acoustic/SpatialCalibration.h"
 

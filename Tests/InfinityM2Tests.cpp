@@ -1,6 +1,7 @@
 // Etap M2 verification (Mateo Infinity Pro 3.0): BS.1770 loudness against EBU Tech 3341 / 3342,
 // true peak, playback-device presets, reference match, the MIX / MONITOR chain (bit exactness,
 // offline export, locks, click-free switching), real-time safety and CPU.
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "TestFramework.h"
 #include "../Source/Core/Analysis/Loudness.h"
 #include "../Source/Core/Analysis/ReferenceMatch.h"

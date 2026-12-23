@@ -1,4 +1,5 @@
 // Mateo Engineering Studio Pro - Etap 5: photo-real rendering of hardware parts
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "Render3D.h"
 
 #include <cmath>

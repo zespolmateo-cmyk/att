@@ -1,6 +1,7 @@
 // Etap M4 plugin-level tests: ACOUSTIC LAB on a (simulated) interface with a simulated listening room.
 // The room's truth is known exactly (speaker responses, distances, sensitivity, the microphone's K and
 // its high-frequency shelf), so every reading is compared against it.
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "TestFramework.h"
 #include "SimulatedDevice.h"
 #include "../Source/Plugin/PluginProcessor.h"

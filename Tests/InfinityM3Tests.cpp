@@ -1,5 +1,6 @@
 // Etap M3 verification: the loopback test (latency with sub-sample precision, gain, polarity,
 // noise floor, a missing cable, clipping) at several sample rates
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "TestFramework.h"
 #include "../Source/Core/Measure/Loopback.h"
 

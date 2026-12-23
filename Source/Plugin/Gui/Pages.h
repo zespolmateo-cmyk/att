@@ -1,5 +1,6 @@
 // Mateo Engineering Studio Pro - editor pages: STUDIO, TOR, LAB, CIRCUIT LAB, ŚRODOWISKO
 #pragma once
+#include <cstdint>   // GCC 15: no longer included indirectly
 
 #include "Meters.h"
 #include "MateoLookAndFeel.h"

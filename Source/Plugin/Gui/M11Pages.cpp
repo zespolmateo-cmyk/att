@@ -3,6 +3,7 @@
 // (azimuth x elevation map with the last two seconds as a trail, the room seen from above), mute and
 // solo per channel, the transport, and how it is rendered (straight to the speakers of the system, or
 // through Ambisonics 3rd order to the headphones, the stereo pair or a DAW Ambisonics bus).
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "Pages.h"
 #include "../PluginProcessor.h"
 

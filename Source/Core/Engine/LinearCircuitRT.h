@@ -6,6 +6,7 @@
 // lands exactly where the analog circuit has it, despite the bilinear frequency warping.
 // This is the linear core of the future Circuit-to-Audio translator.
 #pragma once
+#include <algorithm>   // GCC 15: no longer included indirectly
 
 #include "../Common/MathUtil.h"
 #include <vector>

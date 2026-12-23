@@ -4,6 +4,7 @@
 //   * a monitor of the microphone that stops everything on overload or on too much SPL.
 // All of it runs on the audio thread without allocation.
 #pragma once
+#include <algorithm>   // GCC 15: no longer included indirectly
 
 #include "../DSP/Biquad.h"
 

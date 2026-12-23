@@ -1,4 +1,5 @@
 // Mateo Infinity Pro - audio source with its own clock (etap M8)
+#include <cstdint>   // GCC 15: no longer included indirectly
 #include "AsyncSource.h"
 
 #include <algorithm>

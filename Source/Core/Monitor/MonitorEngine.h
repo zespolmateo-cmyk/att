@@ -2,6 +2,7 @@
 // room (never the exported mix). Etap M2: playback-device presets. Later stages add room correction,
 // bass management and speaker protection in the same place.
 #pragma once
+#include <algorithm>   // GCC 15: no longer included indirectly
 
 #include "../DSP/Biquad.h"
 #include "TranslationPresets.h"

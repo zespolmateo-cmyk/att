@@ -266,7 +266,7 @@ FitResult fitToHardware (const HwFeatures& target, EngineParams start, double fs
     FitResult res;
     if (! target.ok) { res.message = "brak poprawnej analizy nagrania"; return res; }
     const EngineParams base = fitDefaults (start);
-    constexpr int kN = 5;
+    static constexpr int kN = 5;   // static: MSVC 2026 needs it as an array size inside the lambda below
     const char* names[kN] = { "WYSTEROWANIE", "HARMONICZNE", "OBCIĄŻENIE", "TRANSFORMATOR", "SPADEK ZASIL." };
     auto apply = [&] (const double* x)
     {

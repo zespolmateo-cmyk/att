@@ -1,5 +1,6 @@
 // Etap M12: Analog Recall restarts the analog machine the same way whatever it played before
 // (found by the system tests of M12: the drift value of the last sub-block survived a recall).
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "TestFramework.h"
 #include "../Source/Core/Engine/AnalogEngine.h"
 

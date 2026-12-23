@@ -1,5 +1,6 @@
 // Etap M2 plugin-level tests: sessions of version 2.0, a new instance, mode state, bus layouts,
 // latency per mode, MIX bit exactness through the processor, reference loading end to end.
+#include <cstdint>   // GCC 15: no longer included indirectly
 #include "TestFramework.h"
 #include "../Source/Plugin/PluginProcessor.h"
 #include "../Source/Plugin/Settings.h"

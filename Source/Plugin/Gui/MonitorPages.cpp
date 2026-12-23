@@ -1,4 +1,5 @@
 // M∞ Mateo Infinity Pro - MASZYNA POMIAROWA: MONITORING and REFERENCE MATCH
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "Pages.h"
 #include "../PluginProcessor.h"
 #include "../../Core/Monitor/TranslationPresets.h"

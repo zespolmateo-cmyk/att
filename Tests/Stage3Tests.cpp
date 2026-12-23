@@ -1,5 +1,6 @@
 // Etap 3 verification: Analog Matrix (impedance interaction, parallel lanes, safety) and the
 // Circuit-to-Audio translator (real-time netlist vs the laboratory solver)
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "TestFramework.h"
 #include "../Source/Core/Engine/AnalogEngine.h"
 #include "../Source/Core/Engine/Measurement.h"

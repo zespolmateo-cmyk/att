@@ -15,6 +15,7 @@
 //           level by itself; push-pull cancels even harmonics unless the pair is mismatched.
 // Detectors can be stereo-linked; the sidechain has a high-pass filter; MIX gives parallel compression.
 #pragma once
+#include <algorithm>   // GCC 15: no longer included indirectly
 
 #include "Stages.h"
 

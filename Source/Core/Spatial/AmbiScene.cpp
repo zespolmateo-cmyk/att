@@ -1,4 +1,5 @@
 // Mateo Infinity Pro - Ambisonics scenes (etap M9)
+#include <cstdint>   // GCC 15: no longer included indirectly
 #include "AmbiScene.h"
 
 #include <algorithm>

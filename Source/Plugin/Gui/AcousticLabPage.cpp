@@ -1,4 +1,5 @@
 // M∞ Mateo Infinity Pro - ACOUSTIC LAB → POMIAR (etap M4): microphone, dB SPL calibration, speakers and safety, results
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "Pages.h"
 #include "../PluginProcessor.h"
 #include "../Settings.h"

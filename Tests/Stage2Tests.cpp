@@ -1,4 +1,5 @@
 // Etap 2 verification: equalisers, compressors, pentode, power network, ground loop, bus crosstalk
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "TestFramework.h"
 #include "../Source/Core/Engine/AnalogEngine.h"
 #include "../Source/Core/Engine/Measurement.h"

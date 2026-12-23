@@ -1,4 +1,5 @@
 // Mateo Engineering Studio Pro - Etap 5 pages: SCHEMAT, WARSZTAT, KALIBRACJA
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "Pages.h"
 #include "../PluginProcessor.h"
 #include "../../Core/Circuit/SpiceParser.h"

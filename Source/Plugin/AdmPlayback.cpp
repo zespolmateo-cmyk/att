@@ -2,6 +2,7 @@
 // The file is parsed and its tracks streamed on background threads; the plans of gains (Ambisonics 3rd
 // order, and straight to the speakers of the system) are built off the audio thread and handed over
 // through atomic pointers; the audio thread only copies, interpolates and adds.
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "PluginProcessor.h"
 #include "Lang.h"
 

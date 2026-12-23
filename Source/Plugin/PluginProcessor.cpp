@@ -1,4 +1,6 @@
 // M∞ Mateo Infinity Pro - audio processor implementation
+#include <algorithm>   // GCC 15: no longer included indirectly
+#include <cstdint>   // GCC 15: no longer included indirectly
 #include "PluginProcessor.h"
 #include "../Core/Circuit/SpiceParser.h"
 #include "PluginEditor.h"

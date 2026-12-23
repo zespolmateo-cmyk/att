@@ -2,6 +2,7 @@
 // reflections, resonances, room modes, background noise (NR), target curves, the parametric fit, the
 // correction designer (limits, dips, levels, delays, headroom), the correction in the monitor chain
 // (gain, delay, fades, limiter, MIX and offline export untouched, no allocation) and the EBU/ITU assessment.
+#include <algorithm>   // GCC 15: no longer included indirectly
 #include "TestFramework.h"
 #include "AllocCounter.h"
 #include "../Source/Core/Acoustic/Assessment.h"

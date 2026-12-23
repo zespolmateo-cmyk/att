@@ -1,4 +1,6 @@
 // Mateo Engineering Studio Pro - LAB (measurement suite) and CIRCUIT LAB (SPICE simulator) pages
+#include <algorithm>   // GCC 15: no longer included indirectly
+#include <cstdint>   // GCC 15: no longer included indirectly
 #include "Pages.h"
 #include "../PluginProcessor.h"
 #include "../../Core/Circuit/SpiceParser.h"
